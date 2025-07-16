@@ -14,6 +14,6 @@ public interface UserRepository extends JpaRepository<User, UUID> {
     
     Optional<User> findByEmail(String email);
 
-    @Query("SELECT new com.pifsite.application.dto.UserDTO(u.userId, u.name, u.email, u.role) FROM User u")
+    @Query(nativeQuery = true, value = "SELECT user_id, name, email, role from users")
     List<UserDTO> getAllUsers();
 }

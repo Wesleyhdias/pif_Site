@@ -14,17 +14,18 @@ import com.pifsite.application.service.AttendanceService;
 import com.pifsite.application.dto.CreateAttendanceDTO;
 import com.pifsite.application.entities.Attendance;
 
-import lombok.RequiredArgsConstructor;
-
 import java.util.List;
 import java.util.UUID;
 
 @RestController
 @RequestMapping("/attendance")
-@RequiredArgsConstructor
 public class AttendanceController {
 
     private final AttendanceService attendanceService;
+
+    public AttendanceController(AttendanceService attendanceService) {
+        this.attendanceService = attendanceService;
+    }
 
     @GetMapping
     public ResponseEntity<?> getAllAttendances(){

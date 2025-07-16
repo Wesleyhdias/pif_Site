@@ -13,17 +13,18 @@ import com.pifsite.application.service.ClassroomService;
 import com.pifsite.application.dto.CreateClassroomDTO;
 import com.pifsite.application.entities.Classroom;
 
-import lombok.RequiredArgsConstructor;
-
 import java.util.List;
 import java.util.UUID;
 
 @RestController
 @RequestMapping("/classroom")
-@RequiredArgsConstructor
 public class ClassroomController {
 
     private final ClassroomService classroomService;
+
+    public ClassroomController(ClassroomService classroomService) {
+        this.classroomService = classroomService;
+    }
 
     @GetMapping
     public ResponseEntity<?> getAllClassrooms(){

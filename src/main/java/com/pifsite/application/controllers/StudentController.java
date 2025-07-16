@@ -15,17 +15,18 @@ import com.pifsite.application.dto.CreateStudentDTO;
 // import com.pifsite.application.dto.StudentDTO;
 import com.pifsite.application.entities.Student;
 
-import lombok.RequiredArgsConstructor;
-
 import java.util.List;
 import java.util.UUID;
 
 @RestController
 @RequestMapping("/student")
-@RequiredArgsConstructor
 public class StudentController {
 
     private final StudentService studentService;
+
+    public StudentController(StudentService studentService) {
+        this.studentService = studentService;
+    }
 
     @GetMapping
     public ResponseEntity<?> getAllStudents(){

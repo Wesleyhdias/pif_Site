@@ -11,7 +11,7 @@ import java.util.UUID;
 
 public interface SubjectRepository extends JpaRepository<Subject, UUID> {
 
-    @Query("SELECT new com.pifsite.application.dto.SubjectDTO(s.subjectId, s.subjectName, s.workloadHours) FROM Subject s")
+    @Query(nativeQuery = true, value = "SELECT subject_id, subject_name, workload_hours from subjects")
     List<SubjectDTO> getAllSubjects();
 
 }

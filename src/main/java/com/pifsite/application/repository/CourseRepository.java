@@ -11,7 +11,7 @@ import java.util.UUID;
 
 public interface CourseRepository extends JpaRepository<Course, UUID> {
 
-    @Query("SELECT new com.pifsite.application.dto.CourseDTO(c.courseId, c.courseName) FROM Course c")
+    @Query(nativeQuery = true, value = "SELECT course_id, course_name from courses")
     List<CourseDTO> getAllCourses();
     
 }

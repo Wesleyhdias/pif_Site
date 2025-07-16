@@ -35,10 +35,9 @@ public class Post {
     private String body;
 
     @CreationTimestamp
-    @Column(name = "created_at")
+    @Column(name = "created_at", updatable = false)
     private OffsetDateTime createdAt;
 
-    
     @ManyToOne
     @JoinColumn(name = "owner")  // FK da tabela User
     private User owner;

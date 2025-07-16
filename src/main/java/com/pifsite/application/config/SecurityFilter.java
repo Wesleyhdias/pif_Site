@@ -1,20 +1,20 @@
 package com.pifsite.application.config;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.stereotype.Component;
+
+import com.pifsite.application.repository.UserRepository;
+import com.pifsite.application.service.TokenService;
+import com.pifsite.application.entities.User;
 
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.FilterChain;
-
-import com.pifsite.application.repository.UserRepository;
-import com.pifsite.application.service.TokenService;
-import com.pifsite.application.entities.User;
 
 import java.util.Collections;
 import java.io.IOException;
@@ -23,15 +23,14 @@ import java.io.IOException;
 public class SecurityFilter extends OncePerRequestFilter {
 
     @Autowired
-    TokenService tokenService;
-    
-    @Autowired
     UserRepository userRepository;
+
+    @Autowired
+    TokenService tokenService;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         
-
         var token = this.recoverToken(request);
         var login = tokenService.validateToken(token);
 

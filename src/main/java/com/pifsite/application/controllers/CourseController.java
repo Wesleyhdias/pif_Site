@@ -16,17 +16,18 @@ import com.pifsite.application.dto.CourseSubjectsDTO;
 import com.pifsite.application.dto.CreateCourseDTO;
 import com.pifsite.application.dto.CourseDTO;
 
-import lombok.RequiredArgsConstructor;
-
 import java.util.List;
 import java.util.UUID;
 
 @RestController
 @RequestMapping("/course")
-@RequiredArgsConstructor
 public class CourseController {
 
     private final CourseService courseService;
+
+    public CourseController(CourseService courseService) {
+        this.courseService = courseService;
+    }
 
     @GetMapping
     public ResponseEntity<?> getAllCourses(){

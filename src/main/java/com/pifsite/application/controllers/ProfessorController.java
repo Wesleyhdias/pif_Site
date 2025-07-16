@@ -15,17 +15,18 @@ import com.pifsite.application.entities.Professor;
 import com.pifsite.application.dto.CreateUserDTO;
 // import com.pifsite.application.dto.ProfessorDTO;
 
-import lombok.RequiredArgsConstructor;
-
 import java.util.List;
 import java.util.UUID;
 
 @RestController
 @RequestMapping("/professor")
-@RequiredArgsConstructor
 public class ProfessorController {
 
     private final ProfessorService ProfessorService;
+
+    public ProfessorController(com.pifsite.application.service.ProfessorService professorService) {
+        ProfessorService = professorService;
+    }
 
     @GetMapping
     public ResponseEntity<?> getAllProfessors(){

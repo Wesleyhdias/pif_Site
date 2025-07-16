@@ -46,7 +46,7 @@ public class CourseService {
         Authentication userData = SecurityContextHolder.getContext().getAuthentication();
         User user = (User)userData.getPrincipal();
         
-        if(user.getRole() != UserRoles.ADMIN || user.getRole() != UserRoles.PROFESSOR){
+        if(user.getRole() != UserRoles.ADMIN && user.getRole() != UserRoles.PROFESSOR){
             throw new UnauthorizedActionException("You can't create curses");
         }
         
@@ -61,10 +61,10 @@ public class CourseService {
         Authentication userData = SecurityContextHolder.getContext().getAuthentication();
         User user = (User)userData.getPrincipal();
         
-        if(user.getRole() != UserRoles.ADMIN || user.getRole() != UserRoles.PROFESSOR){
-            throw new UnauthorizedActionException("You can't create curses");
+        if(user.getRole() != UserRoles.ADMIN && user.getRole() != UserRoles.PROFESSOR){
+            throw new UnauthorizedActionException("You can't create courses");
         }
-
+        
         Course course = this.courseRepository.findById(courseID).orElseThrow(() -> new ResourceNotFoundException("Course with ID " + courseID + " not found"));
 
         List<Subject> subjects = subjectRepository.findAllById(subjectIds);

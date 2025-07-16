@@ -11,6 +11,6 @@ import java.util.UUID;
 
 public interface PostRepository extends JpaRepository<Post, UUID> {
 
-    @Query("SELECT new com.pifsite.application.dto.PostDTO(p.postId, p.title, p.body, p.createdAt, p.owner) FROM Post p")
+    @Query(nativeQuery = true, value = "SELECT post_id, tittle, body, created_at, owner from posts")
     List<PostDTO> getAllPosts();
 }

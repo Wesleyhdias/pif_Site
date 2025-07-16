@@ -14,17 +14,18 @@ import com.pifsite.application.service.UserService;
 import com.pifsite.application.dto.CreateUserDTO;
 import com.pifsite.application.dto.UserDTO;
 
-import lombok.RequiredArgsConstructor;
-
 import java.util.UUID;
 import java.util.List;
 
 @RestController
 @RequestMapping("/user")
-@RequiredArgsConstructor
 public class UserController {
 
     private final UserService userService;
+
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
 
     @GetMapping
     public ResponseEntity<?> getAllUsers(){

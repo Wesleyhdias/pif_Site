@@ -14,17 +14,18 @@ import com.pifsite.application.service.GradeService;
 import com.pifsite.application.dto.CreateGradeDTO;
 import com.pifsite.application.entities.Grade;
 
-import lombok.RequiredArgsConstructor;
-
 import java.util.List;
 import java.util.UUID;
 
 @RestController
 @RequestMapping("/grade")
-@RequiredArgsConstructor
 public class GradeController {
 
     private final GradeService gradeService;
+
+    public GradeController(GradeService gradeService) {
+        this.gradeService = gradeService;
+    }
 
     @GetMapping
     public ResponseEntity<?> getAllGrades(){

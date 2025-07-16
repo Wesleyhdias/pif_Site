@@ -14,17 +14,18 @@ import com.pifsite.application.service.PostService;
 import com.pifsite.application.dto.CreatePostDTO;
 import com.pifsite.application.dto.PostDTO;
 
-import lombok.RequiredArgsConstructor;
-
 import java.util.List;
 import java.util.UUID;
 
 @RestController
 @RequestMapping("/post")
-@RequiredArgsConstructor
 public class PostController {
 
     private final PostService postService;
+
+    public PostController(PostService postService) {
+        this.postService = postService;
+    }
 
     @GetMapping
     public ResponseEntity<?> getAllPosts(){

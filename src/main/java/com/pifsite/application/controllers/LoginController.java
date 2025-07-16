@@ -9,15 +9,16 @@ import org.springframework.http.ResponseEntity;
 import com.pifsite.application.service.LoginService;
 import com.pifsite.application.dto.LoginDTO;
 
-import lombok.RequiredArgsConstructor;
-
 @RestController
 @RequestMapping("/login")
-@RequiredArgsConstructor
 public class LoginController {
 
     private final LoginService loginService;
     
+    public LoginController(LoginService loginService) {
+        this.loginService = loginService;
+    }
+
     @PostMapping
     public ResponseEntity<?> login(@RequestBody LoginDTO loginDTO){
 
