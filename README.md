@@ -50,17 +50,17 @@ Os screenshots abaixo serão adicionados após a execução local da aplicação
 
 Tela de autenticação utilizada para acesso ao sistema. 
 
-![Diagrama de Sequência](tela_login.png)
+![Diagrama de Sequência](.github/tela_login.png)
 
 ### **Cadastro** 
 
 Tela destinada ao cadastro de novos usuários.
 
-![Diagrama de Sequência](Cadastro_usuarios_1.png)
+![Diagrama de Sequência](.github/Cadastro_usuarios_1.png)
 
 Ao apertar o botão ```+Cadastro```
 
-![Diagrama de Sequência](Cadastro_usuarios_2.png)
+![Diagrama de Sequência](.github/Cadastro_usuarios_2.png)
 
 ## **Área do aluno** 
 
@@ -82,7 +82,7 @@ Entre as principais funcionalidades estão:
 
 Todas as funções podem ser acessadas direto pelo dashboard atraves de seus widght
 
-![Diagrama de Sequência](Dash_aluno.png)
+![Diagrama de Sequência](.github/Dash_aluno.png)
 
 ### **Horários**
 
@@ -120,7 +120,7 @@ Entre as principais funcionalidades estão:
 
 Assim como o aluno, no dashboard do professor tambem mostra todas as funcionalidades que o professor tem acesso no sistema, oferecendo atalhos com icones
 
-![Diagrama de Sequência](Dash_professor.png)
+![Diagrama de Sequência](.github/Dash_professor.png)
 
 ### **Turmas** 
 
@@ -162,7 +162,7 @@ O perfil administrativo, identificado na aplicação como **Secretaria** , possu
 
 ### **Dashboard administrativo** 
 
-![Diagrama de Sequência](Dash_secretaria.png)
+![Diagrama de Sequência](.github/Dash_secretaria.png)
 
 ### **Gerenciamento de usuários** 
 
@@ -396,13 +396,13 @@ O UniHub utiliza o **PostgreSQL** como banco de dados relacional. A persistênci
 
 O diagrama de classes apresenta a estrutura das principais entidades e componentes do sistema, seus atributos, métodos e relacionamentos. 
 
-![Diagrama de Sequência](diagrama_classes.png)
+![Diagrama de Sequência](.github/diagrama_classes.png)
 
 ## **Modelo Entidade-Relacionamento** 
 
 O modelo entidade-relacionamento representa as principais entidades utilizadas para persistência das informações e seus relacionamentos. 
 
-![Diagrama de Sequência](diagrama_entidade_relacionamento.png)
+![Diagrama de Sequência](.github/diagrama_entidade_relacionamento.png)
 
 ## **Diagrama de Sequência** 
 
@@ -414,7 +414,7 @@ O backend disponibiliza uma API REST utilizada para comunicação com o frontend
 
 Entre os endpoints relacionados à autenticação estão: 
 
-![DTOs do BackEnd](DTOs.png)
+![DTOs do BackEnd](.github/DTOs.png)
 
 A API também possui endpoints relacionados às demais funcionalidades do sistema, incluindo usuários, disciplinas, turmas, horários, notas, presenças e avisos. 
 
@@ -438,7 +438,7 @@ Durante o desenvolvimento do UniHub foram utilizados diagramas para representar 
 
 O diagrama de casos de uso representa os principais atores envolvidos no sistema e suas respectivas interações com as funcionalidades da aplicação.
 
-![Diagrama de Sequência](diagrama_caso_de_uso.png)
+![Diagrama de Sequência](.github/diagrama_caso_de_uso.png)
 
 # **Docker** 
 
